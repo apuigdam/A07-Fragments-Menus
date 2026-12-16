@@ -22,8 +22,8 @@ class MainActivity : AppCompatActivity() {
         binding.navMenu.setOnItemSelectedListener {
             when (it.itemId) {
                 R.id.itemFragment1 -> {
-                    val bundle =
-                        bundleOf("Param1" to "Prova pas de parametres", "Param2" to "parametre 2")
+                    val bundle = bundleOf("nom" to "Arnau", "primerCognom" to "Puig", "segonCognom" to "Casellas",
+                                "dataNaixement" to "31/10/2007", "llocNaixement" to "Girona")
                     supportFragmentManager.commit {
                         setReorderingAllowed(true)
                         replace<PrimerFragment>(
@@ -35,7 +35,9 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 R.id.itemFragment2 -> {
-                    val bundle = bundleOf("Param1" to "paramatre 3", "Param2" to "parametre 4")
+                    val bundle = bundleOf("estudi1" to "Cicle superior de DAM - IES Rafael Campalans (2025-2027)",
+                                                  "estudi2" to "Cicle mitjà de SMX - IES Rafael Campalans (2023-2025)",
+                                                  "estudi3" to "ESO - IES Rafael Campalans (2019-2023")
                     supportFragmentManager.commit {
                         setReorderingAllowed(true)
                         replace<SegonFragment>(R.id.fragmentContainer, args = bundle)
@@ -44,7 +46,8 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 R.id.itemFragment3 -> {
-                    val bundle = bundleOf("Param1" to "paramatre 1", "Param5" to "parametre 6")
+                    val bundle = bundleOf("feina1" to "Auxiliar de TI (nov. 2024 - may. 2025 )",
+                                                  "feina2" to "Manobre - (jun. 2026 - sep. 2026)")
                     supportFragmentManager.commit {
                         setReorderingAllowed(true)
                         replace<TercerFragment>(R.id.fragmentContainer, args = bundle)
@@ -54,7 +57,8 @@ class MainActivity : AppCompatActivity() {
             }
             false
         }
-        val bundle = bundleOf("Param1" to "paramatre 1", "Param2" to "parametre 2")
+        val bundle = bundleOf("nom" to "Arnau", "primerCognom" to "Puig", "segonCognom" to "Casellas",
+                    "dataNaixement" to "31/10/2007", "llocNaixement" to "Girona")
         supportFragmentManager.commit {
             setReorderingAllowed(true)
             add<PrimerFragment>(R.id.fragmentContainer, args = bundle)
