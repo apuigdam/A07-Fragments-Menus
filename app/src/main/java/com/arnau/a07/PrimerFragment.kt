@@ -25,9 +25,10 @@ class PrimerFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
+            // Recuperem les dades del bundle i les guardem dins els atributs de la classe
             nom = it.getString(ARG_PARAM1)
-            primerCognom = it.getString(ARG_PARAM2)     // Agafem els valors del bundle i els assignem
-            segonCognom = it.getString(ARG_PARAM3)      // a variables locals.
+            primerCognom = it.getString(ARG_PARAM2)
+            segonCognom = it.getString(ARG_PARAM3)
             dataNaixement = it.getString(ARG_PARAM4)
             llocNaixement = it.getString(ARG_PARAM5)
         }
@@ -39,7 +40,7 @@ class PrimerFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
 
-        // Vinculem els TextViews
+        // Inflem el layout i vinculem els TextViews
         val view = inflater.inflate(R.layout.fragment_primer, container, false)
         val tvNomComplet = view.findViewById<TextView>(R.id.tvNomComplet)
         val tvNaixement = view.findViewById<TextView>(R.id.tvNaixement)
@@ -48,20 +49,18 @@ class PrimerFragment : Fragment() {
         tvNomComplet.text = nom + " " + primerCognom + " " + segonCognom
         tvNaixement.text = dataNaixement + " (" + llocNaixement + ")"
 
-        // Carregar layout
+        // Retornem la vista
         return view
     }
 
+    // Mètode factory generat per defecte
     companion object {
         @JvmStatic
-        fun newInstance() =
-            PrimerFragment().apply {
+        fun newInstance(param1: String, param2: String) =
+            TercerFragment().apply {
                 arguments = Bundle().apply {
-                    putString(ARG_PARAM1, nom)
-                    putString(ARG_PARAM2, primerCognom)
-                    putString(ARG_PARAM2, segonCognom)
-                    putString(ARG_PARAM2, dataNaixement)
-                    putString(ARG_PARAM2, llocNaixement)
+                    putString(ARG_PARAM1, param1)
+                    putString(ARG_PARAM2, param2)
                 }
             }
     }
