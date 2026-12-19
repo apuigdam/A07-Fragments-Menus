@@ -5,27 +5,23 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+// Constants
+private const val ARG_PARAM1 = "feina1"
+private const val ARG_PARAM2 = "feina2"
 
-/**
- * A simple [Fragment] subclass.
- * Use the [TercerFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class TercerFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
+    // Atributs
+    private var feina1: String? = null
+    private var feina2: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Recuperem les dades del bundle i les guardem dins els atributs de la classe
         arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+            feina1 = it.getString(ARG_PARAM1)
+            feina2 = it.getString(ARG_PARAM2)
         }
     }
 
@@ -33,20 +29,21 @@ class TercerFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_tercer, container, false)
+        // Inflem el layout i vinculem els TextViews
+        val view = inflater.inflate(R.layout.fragment_tercer, container, false)
+        val tvFeina1 = view.findViewById<TextView>(R.id.tvFeina1)
+        val tvFeina2 = view.findViewById<TextView>(R.id.tvFeina2)
+
+        // Assignem els valors rebuts pel bundle
+        tvFeina1.text = feina1
+        tvFeina2.text = feina2
+
+        // Retornem la vista
+        return view
     }
 
+    // Mètode factory generat per defecte
     companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment TercerFragment.
-         */
-        // TODO: Rename and change types and number of parameters
         @JvmStatic
         fun newInstance(param1: String, param2: String) =
             TercerFragment().apply {
